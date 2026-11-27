@@ -267,7 +267,11 @@
       errorsByDate[date].push(message);
     };
 
+    const rangeStart = state.schedule.periodo.inicio;
+    const rangeEnd = state.schedule.periodo.fim;
     for (const [date, dayEntries] of Object.entries(state.entries || {})) {
+      // Registros de períodos que não aparecem mais no calendário são ignorados.
+      if (date < rangeStart || date > rangeEnd) continue;
       let dayActual = 0;
       const intervals = {};
       for (const shiftId of state.schedule.turnosDisponiveis) {
@@ -425,7 +429,7 @@
 
     if (!history.complete) {
       $('#finishDate').textContent = 'Dados pendentes';
-      $('#finishFoot').textContent = 'Cadastre agosto a novembro no JSON';
+      $('#finishFoot').textContent = 'Informe novembro em data/alunos.json';
     } else if (validation.errors.length) {
       $('#finishDate').textContent = 'Corrigir registros';
       $('#finishFoot').textContent = 'A previsão depende de horários válidos';

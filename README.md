@@ -17,9 +17,9 @@ controle-estagio/
 └── README.md
 ```
 
-## Antes de publicar: preencher as horas de agosto a novembro
+## Atualização das horas de agosto a outubro e pendência de novembro
 
-No arquivo `data/alunos.json`, cada estudante tem o campo `horasMeses`. Os valores foram deixados como `null` porque as horas individuais não foram informadas. Substitua cada `null` pelo total de horas daquele estudante no mês correspondente. Os valores podem ser inteiros ou decimais em horas; por exemplo:
+Os valores de agosto, setembro e outubro dos 35 estudantes foram importados da planilha fornecida. O campo `2026-11` permanece como `null`, pois os totais de novembro ainda não foram informados. Quando estiverem disponíveis, preencha esse campo no arquivo `data/alunos.json`. Os valores devem ser números em horas; por exemplo:
 
 ```json
 "horasMeses": {
@@ -30,13 +30,13 @@ No arquivo `data/alunos.json`, cada estudante tem o campo `horasMeses`. Os valor
 }
 ```
 
-Não coloque o sufixo `h` nem use minutos no formato `hh:mm`; informe apenas um número. Enquanto houver algum mês `null`, a ferramenta exibirá o histórico como pendente e não calculará uma data final, para não apresentar uma previsão enganosa. O identificador (`id`) de cada estudante deve permanecer único e estável, pois é usado para separar os registros no navegador.
+Não coloque o sufixo `h` nem use minutos no formato `hh:mm`; informe apenas um número. Enquanto novembro estiver como `null`, a ferramenta exibirá esse mês como pendente e não calculará uma data final, para não apresentar uma previsão enganosa. O identificador (`id`) de cada estudante deve permanecer único e estável, pois é usado para separar os registros no navegador.
 
 ## Ajustar os dias e turnos disponíveis
 
 Edite `data/disponibilidade.json`:
 
-- `periodo.inicio` e `periodo.fim`: datas inicial e final do calendário, no formato `AAAA-MM-DD`.
+- `periodo.inicio` e `periodo.fim`: datas inicial e final do calendário, no formato `AAAA-MM-DD`. A configuração atual exibe somente dezembro de 2026 (01/12 a 31/12).
 - `diasDisponiveisSemana`: dias em que os turnos podem ser registrados. Use `0` para domingo, `1` segunda, ..., `6` sábado. A configuração inicial permite segunda a sábado.
 - `diasConsideradosNaPrevisao`: dias usados na projeção automática. A configuração inicial é segunda a sexta (`[1, 2, 3, 4, 5]`); sábado não é projetado.
 - `turnosDisponiveis`: turnos que aparecem no calendário (`manha`, `tarde` ou ambos).
