@@ -116,7 +116,7 @@ body {
 .swatch-missed { background: #e8e6ed; }
 .swatch-today { background: #fff; border: 2px solid #d89b20; }
 .swatch-finish { background: #b9e8cb; border: 1px solid #27965e; }
-.calendar-months { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.calendar-months { display: grid;  }
 .month-block { min-width: 0; }
 .month-block-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
 .month-block-title h4 { font-weight: 800; font-size: 1rem; text-transform: capitalize; margin: 0; }
