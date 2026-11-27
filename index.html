@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34215f">
+  <meta name="description" content="Calculadora de previsão de conclusão do estágio supervisionado.">
+  <title>Calculadora de Estágio | 300 horas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container app-container py-4 py-lg-5">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-mark"><i class="bi bi-calendar2-check"></i></div>
+        <div>
+          <div class="eyebrow">CONTROLE DE ESTÁGIO</div>
+          <h1 class="h2 mb-1">Término de Estágio</h1>
+          <p class="header-subtitle mb-0">Acompanhe suas horas e veja a previsão para completar as 300 horas.</p>
+        </div>
+      </div>
+      <div class="header-pills mt-4">
+        <span><i class="bi bi-hourglass-split"></i> Meta: <strong>300 horas</strong></span>
+        <span><i class="bi bi-calendar-event"></i> Prazo: <strong>dezembro de 2026</strong></span>
+        <span><i class="bi bi-calendar-week"></i> Até 40 horas por semana</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-container py-4 py-lg-5">
+    <div class="alert alert-localstorage d-flex align-items-start gap-3" role="alert">
+      <i class="bi bi-shield-lock-fill fs-4"></i>
+      <div>
+        <strong>Seus registros ficam salvos neste navegador.</strong>
+        <div class="small">Use sempre o mesmo navegador e o mesmo aparelho. Os dados são gravados automaticamente no armazenamento local; limpar os dados do navegador ou trocar de dispositivo pode apagá-los. Não há sincronização entre aparelhos.</div>
+      </div>
+    </div>
+
+    <section class="selector-panel surface-card mb-4" aria-labelledby="studentHeading">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-8">
+          <label for="studentSelect" id="studentHeading" class="form-label fw-semibold">Selecione seu nome</label>
+          <select class="form-select form-select-lg" id="studentSelect" disabled>
+            <option value="">Carregando lista de estudantes...</option>
+          </select>
+          <div class="form-text">Selecione seu nome para abrir seu calendário individual.</div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="save-indicator" id="saveIndicator" aria-live="polite">
+            <span class="save-dot"></span>
+            <span id="saveText">Os registros serão salvos automaticamente.</span>
+          </div>
+        </div>
+      </div>
+      <div class="alert alert-danger mt-3 mb-0 d-none" id="loadError" role="alert"></div>
+    </section>
+
+    <section id="studentWorkspace" class="d-none">
+      <div class="student-welcome d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <div class="eyebrow text-purple">ÁREA DO ESTUDANTE</div>
+          <h2 id="selectedStudentName" class="h4 mb-0"></h2>
+        </div>
+        <span class="target-chip"><i class="bi bi-flag-fill"></i> Objetivo: 300h</span>
+      </div>
+
+      <div id="historicWarning" class="alert alert-warning d-none" role="alert">
+        <div class="d-flex gap-2">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div>
+            <strong>Faltam dados das horas anteriores.</strong>
+            <div class="small">As horas de agosto, setembro, outubro e novembro precisam ser cadastradas em <code>data/alunos.json</code>. Enquanto algum mês estiver como <code>null</code>, a previsão de conclusão ficará indisponível para evitar um resultado incorreto.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="validationWarning" class="alert alert-danger d-none" role="alert" aria-live="polite"></div>
+
+      <div class="row g-3 summary-grid mb-4">
+        <div class="col-6 col-xl-3">
+          <article class="metric-card metric-primary h-100">
+            <div class="metric-label">Horas concluídas</div>
+            <div class="metric-value" id="completedHours">—</div>
+            <div class="metric-foot">Até o momento, incluindo os registros</div>
+            <i class="bi bi-check2-circle metric-icon"></i>
+          </article>
+        </div>
+        <div class="col-6 col-xl-3">
+          <article class="metric-card h-100">
+            <div class="metric-label">Horas restantes</div>
+            <div class="metric-value" id="remainingHours">—</div>
+            <div class="metric-foot">Para atingir as 300 horas</div>
+            <i class="bi bi-hourglass-bottom metric-icon"></i>
+          </article>
+        </div>
+        <div class="col-6 col-xl-3">
+          <article class="metric-card h-100">
+            <div class="metric-label">Registradas no calendário</div>
+            <div class="metric-value" id="calendarHours">0h</div>
+            <div class="metric-foot">Soma dos turnos marcados como realizados</div>
+            <i class="bi bi-calendar2-check metric-icon"></i>
+          </article>
+        </div>
+        <div class="col-6 col-xl-3">
+          <article class="metric-card metric-forecast h-100">
+            <div class="metric-label">Previsão de conclusão</div>
+            <div class="metric-value metric-date" id="finishDate">—</div>
+            <div class="metric-foot" id="finishFoot">Aguardando os dados necessários</div>
+            <i class="bi bi-flag metric-icon"></i>
+          </article>
+        </div>
+      </div>
+
+      <section class="surface-card progress-panel mb-4" aria-labelledby="progressTitle">
+        <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
+          <h3 id="progressTitle" class="section-title mb-0">Progresso da carga horária</h3>
+          <strong id="progressPercent" class="progress-percent">—</strong>
+        </div>
+        <div class="progress progress-custom" role="progressbar" aria-label="Progresso das horas de estágio" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" id="progressBarOuter">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="d-flex justify-content-between small text-secondary mt-2">
+          <span id="progressCurrent">0h cumpridas</span>
+          <span>300h necessárias</span>
+        </div>
+      </section>
+
+      <section class="surface-card mb-4" aria-labelledby="monthlyTitle">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow text-purple">HISTÓRICO INFORMADO PELA ESCOLA</div>
+            <h3 id="monthlyTitle" class="section-title">Horas cumpridas por mês</h3>
+          </div>
+          <span class="soft-tag">Agosto a novembro</span>
+        </div>
+        <div class="row g-2" id="monthlyCards"></div>
+        <div class="monthly-total mt-3">
+          <span>Total acumulado até novembro</span>
+          <strong id="monthlyTotal">—</strong>
+        </div>
+      </section>
+
+      <section class="surface-card calendar-panel" aria-labelledby="calendarTitle">
+        <div class="section-heading calendar-heading">
+          <div>
+            <div class="eyebrow text-purple">PLANEJAMENTO INDIVIDUAL</div>
+            <h3 id="calendarTitle" class="section-title">Meu calendário de estágio</h3>
+            <p class="text-secondary small mb-0">Toque em um turno para informar se estagiou e registrar os horários.</p>
+          </div>
+          <span class="calendar-range" id="calendarRange"></span>
+        </div>
+
+        <div class="legend-wrap" aria-label="Legenda do calendário">
+          <span class="legend-item"><i class="legend-swatch swatch-sunday"></i> Domingo (sem estágio)</span>
+          <span class="legend-item"><i class="legend-swatch swatch-saturday"></i> Sábado</span>
+          <span class="legend-item"><i class="legend-swatch swatch-four"></i> Turno previsto de 4h</span>
+          <span class="legend-item"><i class="legend-swatch swatch-five"></i> Turno previsto de 5h</span>
+          <span class="legend-item"><i class="legend-swatch swatch-worked"></i> Estagiado</span>
+          <span class="legend-item"><i class="legend-swatch swatch-missed"></i> Não estagiou</span>
+          <span class="legend-item"><i class="legend-swatch swatch-today"></i> Hoje</span>
+          <span class="legend-item"><i class="legend-swatch swatch-finish"></i> Término previsto</span>
+        </div>
+
+        <div id="calendarMonths" class="calendar-months"></div>
+        <div class="calendar-note mt-3"><i class="bi bi-info-circle"></i><span>A previsão considera 4 horas por turno, de segunda a sexta. Sábados aparecem como dias disponíveis para registro, mas não entram na previsão automática. Turnos futuros já registrados usam os horários informados.</span></div>
+      </section>
+
+      <div class="small text-secondary text-center mt-3 mb-4" id="dataRangeNote"></div>
+    </section>
+
+    <footer class="app-footer text-center small">
+      Ferramenta de acompanhamento de estágio · Os cálculos são estimativas baseadas nos dados cadastrados.
+    </footer>
+  </main>
+
+  <!-- Modal de edição de turno: alterações são salvas automaticamente. -->
+  <div class="modal fade" id="shiftModal" tabindex="-1" aria-labelledby="shiftModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shift-modal-content">
+        <div class="modal-header">
+          <div>
+            <div class="eyebrow text-purple" id="shiftModalDate"></div>
+            <h2 class="modal-title fs-5" id="shiftModalTitle">Turno da manhã</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <label for="shiftStatus" class="form-label fw-semibold">O que aconteceu neste turno?</label>
+          <select class="form-select" id="shiftStatus">
+            <option value="pending">Ainda não estagiei / não informado</option>
+            <option value="worked">Estagiei neste turno</option>
+            <option value="not_worked">Não estagiei neste turno</option>
+          </select>
+
+          <div id="timeFields" class="mt-3 d-none">
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="startTime" class="form-label">Horário de entrada</label>
+                <input type="time" class="form-control form-control-lg" id="startTime">
+              </div>
+              <div class="col-6">
+                <label for="endTime" class="form-label">Horário de saída</label>
+                <input type="time" class="form-control form-control-lg" id="endTime">
+              </div>
+            </div>
+            <div class="duration-preview mt-3" id="durationPreview" aria-live="polite">Informe a entrada e a saída.</div>
+          </div>
+
+          <div class="rules-box mt-3">
+            <div class="fw-semibold mb-1"><i class="bi bi-info-circle me-1"></i> Limites do estágio</div>
+            <ul class="mb-0 small">
+              <li>Até 5 horas por turno.</li>
+              <li>Até 8 horas somando manhã e tarde no mesmo dia.</li>
+              <li>Até 40 horas por semana, de segunda a domingo.</li>
+            </ul>
+          </div>
+          <div class="small text-secondary mt-3"><i class="bi bi-cloud-check me-1"></i> As alterações são salvas automaticamente neste navegador.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Concluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

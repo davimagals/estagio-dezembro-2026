@@ -1,0 +1,47 @@
+{
+  "periodo": {
+    "inicio": "2026-11-27",
+    "fim": "2026-12-31"
+  },
+  "diasDisponiveisSemana": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "diasConsideradosNaPrevisao": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "turnosDisponiveis": [
+    "manha",
+    "tarde"
+  ],
+  "turnos": {
+    "manha": {
+      "nome": "Manhã",
+      "abreviacao": "M",
+      "horasEstimadas": 4,
+      "maxHoras": 5
+    },
+    "tarde": {
+      "nome": "Tarde",
+      "abreviacao": "T",
+      "horasEstimadas": 4,
+      "maxHoras": 5
+    }
+  },
+  "regras": {
+    "maxHorasPorTurno": 5,
+    "maxHorasPorDia": 8,
+    "maxHorasPorSemana": 40,
+    "metaHoras": 300
+  },
+  "datasIndisponiveis": [],
+  "substituicoesPorData": []
+}

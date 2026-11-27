@@ -1,0 +1,373 @@
+{
+  "metaHoras": 300,
+  "mesesHistorico": [
+    {
+      "chave": "2026-08",
+      "rotulo": "Agosto"
+    },
+    {
+      "chave": "2026-09",
+      "rotulo": "Setembro"
+    },
+    {
+      "chave": "2026-10",
+      "rotulo": "Outubro"
+    },
+    {
+      "chave": "2026-11",
+      "rotulo": "Novembro"
+    }
+  ],
+  "alunos": [
+    {
+      "id": "ana-carla-mesquita-sales",
+      "nome": "ANA CARLA MESQUITA SALES",
+      "horasMeses": {
+        "2026-08": 24,
+        "2026-09": 64,
+        "2026-10": 56,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "ana-clara-de-oliveira-rodrigues",
+      "nome": "ANA CLARA DE OLIVEIRA RODRIGUES",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": 76,
+        "2026-10": 64,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "ana-erika-cardoso-honorato",
+      "nome": "ANA ÉRIKA CARDOSO HONORATO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "ana-sara-sacramento-duarte",
+      "nome": "ANA SARA SACRAMENTO DUARTE",
+      "horasMeses": {
+        "2026-08": 24,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "antonia-bruna-marques-de-sousa",
+      "nome": "ANTÔNIA BRUNA MARQUES DE SOUSA",
+      "horasMeses": {
+        "2026-08": 24,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "antonia-lucilene-da-silva-alves",
+      "nome": "ANTONIA LUCILENE DA SILVA ALVES",
+      "horasMeses": {
+        "2026-08": 28,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "antonio-natanael-moreira-do-nascimento",
+      "nome": "ANTONIO NATANAEL MOREIRA DO NASCIMENTO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "arthur-alves-martins",
+      "nome": "ARTHUR ALVES MARTINS",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "davi-antonio-ferreira-araujo",
+      "nome": "DAVI ANTONIO FERREIRA ARAÚJO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "davi-gomes-rodrigues",
+      "nome": "DAVI GOMES RODRIGUES",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "deijiele-souza-fernandes",
+      "nome": "DEIJIELE SOUZA FERNANDES",
+      "horasMeses": {
+        "2026-08": 28,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "diomedio-melo-matos-neto",
+      "nome": "DIOMÉDIO MELO MATOS NETO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "franciele-rodrigues-geronimo",
+      "nome": "FRANCIELE RODRIGUES GERONIMO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "gabriely-costa-do-nascimento",
+      "nome": "GABRIELY COSTA DO NASCIMENTO",
+      "horasMeses": {
+        "2026-08": 18,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "guilherme-cassiano-cunha",
+      "nome": "GUILHERME CASSIANO CUNHA",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "guilherme-de-souza-do-nascimento",
+      "nome": "GUILHERME DE SOUZA DO NASCIMENTO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "guilherme-ximenes-sousa",
+      "nome": "GUILHERME XIMENES SOUSA",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "gustavo-farias-loiola",
+      "nome": "GUSTAVO FARIAS LOIOLA",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "ibson-monteiro-cavalcante",
+      "nome": "IBSON MONTEIRO CAVALCANTE",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "jose-cauander-dourado-ribeiro",
+      "nome": "JOSÉ CAUANDER DOURADO RIBEIRO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "jose-davi-prado-brito",
+      "nome": "JOSÉ DAVI PRADO BRITO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "jose-fernando-rodrigues-azevedo",
+      "nome": "JOSÉ FERNANDO RODRIGUES AZEVEDO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "jose-miguel-arcanjo-farias-araujo",
+      "nome": "JOSÉ MIGUEL ARCANJO FARIAS ARAÚJO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "lazaro-gonzaga-mesquita-de-oliveira-filho",
+      "nome": "LÁZARO GONZAGA MESQUITA DE OLIVEIRA FILHO",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "luis-fernando-santos-freire",
+      "nome": "LUIS FERNANDO SANTOS FREIRE",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "luiz-alberto-chaves-dos-santos",
+      "nome": "LUIZ ALBERTO CHAVES DOS SANTOS",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "marcio-henrique-gomes-martins-alves",
+      "nome": "MÁRCIO HENRIQUE GOMES MARTINS ALVES",
+      "horasMeses": {
+        "2026-08": 28,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "maria-julia-melo-albuquerque",
+      "nome": "MARIA JULIA MELO ALBUQUERQUE",
+      "horasMeses": {
+        "2026-08": 20,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "maria-rayssa-matos-de-sousa",
+      "nome": "MARIA RAYSSA MATOS DE SOUSA",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "paulo-anderson-lima-paula",
+      "nome": "PAULO ANDERSON LIMA PAULA",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "ricardo-lucas-aragao-jardim",
+      "nome": "RICARDO LUCAS ARAGÃO JARDIM",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "sara-abreu-martins",
+      "nome": "SARA ABREU MARTINS",
+      "horasMeses": {
+        "2026-08": 24,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "tarcio-torres-melo",
+      "nome": "TÁRCIO TORRES MELO",
+      "horasMeses": {
+        "2026-08": 20,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "thallyson-lima-damasceno",
+      "nome": "THALLYSON LIMA DAMASCENO",
+      "horasMeses": {
+        "2026-08": 28,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    },
+    {
+      "id": "viviane-da-silva-fernandes",
+      "nome": "VIVIANE DA SILVA FERNANDES",
+      "horasMeses": {
+        "2026-08": 32,
+        "2026-09": null,
+        "2026-10": null,
+        "2026-11": null
+      }
+    }
+  ]
+}
