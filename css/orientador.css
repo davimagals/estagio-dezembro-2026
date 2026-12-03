@@ -1,0 +1,63 @@
+/* Estilos adicionais do painel do orientador; reutiliza a identidade visual de style.css. */
+.advisor-container { width: min(100% - 32px, 1960px); max-width: 1960px; margin-inline: auto; }
+.advisor-back { border: 0; font-weight: 650; }
+.advisor-tools { display: flex; align-items: center; gap: 9px; }
+.advisor-search { width: min(310px, 55vw); }
+.advisor-grid { align-items: stretch; }
+.advisor-student-card { height: 100%; overflow: hidden; border: 1px solid #e9e4f0; border-radius: 14px; background: #fff; box-shadow: 0 3px 14px rgba(39, 25, 66, .055); }
+.advisor-card-head { padding: 13px 15px 10px; background: linear-gradient(135deg, #faf8ff, #fff); border-bottom: 1px solid #eeeaf3; }
+.advisor-student-name { color: #34215f; font-size: .88rem; font-weight: 800; line-height: 1.25; margin: 0; }
+.advisor-card-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 7px; color: #706a7b; font-size: .7rem; }
+.advisor-card-meta strong { color: #3f3454; }
+.advisor-card-body { padding: 10px 12px 12px; }
+.advisor-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.advisor-weekday { text-align: center; padding: 3px 0 4px; color: #777286; font-size: .61rem; font-weight: 800; }
+.advisor-day { min-width: 0; min-height: 66px; padding: 4px 3px; display: flex; flex-direction: column; gap: 3px; border: 1px solid #eae7ef; border-radius: 6px; background: #fff; }
+.advisor-day.is-sunday { background: #f0f0f2; color: #aaa6b0; border-color: #e6e5e9; }
+.advisor-day.is-saturday { background: #fffaf0; border-color: #f2e5c2; }
+.advisor-day.is-today { outline: 2px solid #d69a21; outline-offset: 0; z-index: 1; }
+.advisor-day.is-finish { background: #effaf3; border: 2px solid #38a36a; }
+.advisor-day.is-outside { background: #f8f7fa; opacity: .48; }
+.advisor-day-top { display: flex; justify-content: space-between; align-items: center; min-height: 13px; }
+.advisor-day-number { font-size: .65rem; font-weight: 850; line-height: 1; }
+.advisor-day-tag { font-size: .43rem; color: #986a09; font-weight: 850; }
+.advisor-day.is-finish .advisor-day-tag { color: #247447; }
+.advisor-slot { display: flex; align-items: center; justify-content: space-between; gap: 2px; width: 100%; min-width: 0; padding: 3px 4px; border: 1px solid transparent; border-radius: 4px; font-size: .55rem; font-weight: 750; line-height: 1.1; text-align: left; cursor: pointer; }
+.advisor-slot:hover { filter: brightness(.96); box-shadow: 0 1px 4px #34215f22; }
+.advisor-slot.slot-4h { background: #e7f1ff; border-color: #c9ddfb; color: #24558e; }
+.advisor-slot.slot-5h { background: #fff1d9; border-color: #f2d39b; color: #80520b; }
+.advisor-slot.slot-worked { background: #dff3e7; border-color: #b8e2c8; color: #21633c; }
+.advisor-slot.slot-incomplete { background: #fff0f0; border-color: #f1c6c6; color: #9a3030; }
+.advisor-slot.slot-missed { background: #eeeaf2; border-color: #ddd6e6; color: #6e6579; }
+.advisor-slot-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.advisor-slot-hours { flex: 0 0 auto; font-size: .51rem; }
+.advisor-day-total { color: #5d5669; font-size: .5rem; font-weight: 750; text-align: center; }
+.advisor-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px solid #f0edf4; color: #706a7b; font-size: .66rem; }
+.advisor-forecast { font-weight: 800; color: #247447; }
+.advisor-forecast.is-pending { color: #9a6813; }
+.advisor-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 15px; color: #706a7b; font-size: .69rem; }
+.advisor-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.advisor-legend i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid #0001; }
+.advisor-list-panel { padding: 20px; }
+.advisor-finish-table th { color: #716b7b; font-size: .72rem; text-transform: uppercase; letter-spacing: .035em; }
+.advisor-finish-table td { font-size: .86rem; }
+.advisor-finish-table .date-cell { font-weight: 800; color: #247447; }
+.advisor-finish-table .pending-cell { color: #9a6813; font-weight: 700; }
+.empty-state { padding: 30px; text-align: center; color: #777286; border: 1px dashed #d9d2e3; border-radius: 12px; }
+@media (max-width: 575.98px) {
+  .advisor-container { width: min(100% - 20px, 1960px); }
+  .advisor-tools { width: 100%; }
+  .advisor-search { flex: 1; width: auto; }
+  .advisor-card-head { padding: 11px 12px 9px; }
+  .advisor-card-body { padding: 8px; }
+  .advisor-day { min-height: 62px; }
+  .advisor-slot { padding: 3px 2px; font-size: .51rem; }
+  .advisor-slot-hours { font-size: .47rem; }
+  .advisor-list-panel { padding: 14px; }
+}
+@media print {
+  .advisor-tools, .advisor-back, .alert-localstorage, .app-footer { display: none !important; }
+  .advisor-container { width: 100%; max-width: none; }
+  .advisor-grid { row-gap: 8px !important; }
+  .advisor-student-card { break-inside: avoid; box-shadow: none; }
+}
