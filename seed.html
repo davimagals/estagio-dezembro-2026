@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed — Controle de Estágio</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f4f2f8;
+      color: #292238;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section {
+      background: white;
+      padding: 22px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px #0000000a;
+    }
+
+    h1, h2 { color: #49327a; }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    #executeButton {
+      background: #49327a;
+      color: white;
+    }
+
+    #executeButton:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #reloadButton {
+      background: #e9e3f2;
+      color: #49327a;
+    }
+
+    #status {
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f0edf5;
+      line-height: 1.5;
+    }
+
+    .success {
+      background: #e5f5e9 !important;
+      color: #205b32;
+    }
+
+    .error {
+      background: #fde9e8 !important;
+      color: #842b27;
+    }
+
+    .warning {
+      background: #fff3d9 !important;
+      color: #70500c;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 11px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th { background: #f5f2fa; }
+
+    td.numeric, th.numeric { text-align: right; }
+
+    .muted {
+      color: #716b7b;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      section { padding: 15px; }
+      button { width: 100%; margin: 5px 0; }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <section>
+    <h1>Seed — Estágio 300 horas</h1>
+
+    <p class="muted">
+      Geração retroativa dos registros de dezembro de 2026,
+      considerando o histórico individual de cada estudante.
+    </p>
+
+    <p>
+      <strong>Turno da manhã:</strong> 07h às 11h<br>
+      <strong>Turno da tarde:</strong> 13h às 17h<br>
+      <strong>Meta:</strong> 300 horas
+    </p>
+
+    <p class="muted">
+      A primeira semana terá 36 horas: quatro dias com dois turnos
+      e sábado, dia 5, somente pela manhã. Nas semanas seguintes,
+      serão utilizados os dias úteis, com até 40 horas semanais.
+    </p>
+
+    <div id="status">
+      Carregando dados dos estudantes...
+    </div>
+
+    <p>
+      <button id="executeButton" disabled>
+        Executar seed
+      </button>
+
+      <button id="reloadButton">
+        Recarregar prévia
+      </button>
+    </p>
+  </section>
+
+  <section>
+    <h2>Prévia dos registros</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Estudante</th>
+            <th class="numeric">Histórico</th>
+            <th class="numeric">Turnos</th>
+            <th class="numeric">Dezembro</th>
+            <th class="numeric">Total final</th>
+            <th>Último dia</th>
+          </tr>
+        </thead>
+
+        <tbody id="previewTable">
+          <tr>
+            <td colspan="6">Carregando...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Informações importantes</h2>
+
+    <ul class="muted">
+      <li>Os registros serão gravados no localStorage deste navegador.</li>
+      <li>O seed não modifica os registros de outros meses.</li>
+      <li>Se já existirem registros em dezembro, a execução será bloqueada para evitar sobrescrita.</li>
+      <li>Um backup será baixado antes da gravação.</li>
+      <li>O seed possui uma trava para impedir execução duplicada.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script src="./js/seed.js" defer></script>
+</body>
+</html>
