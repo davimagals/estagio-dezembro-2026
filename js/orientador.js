@@ -240,6 +240,8 @@
         if (entry.status === 'worked') {
           const minutes = durationFor(entry, shiftId);
           if (minutes !== null) accumulated += minutes;
+        // Não presumir horas em dias anteriores a hoje; nesses dias só
+        // contam registros efetivamente lançados. A projeção começa hoje.
         } else if (entry.status === 'pending' && cursor >= today && weekdays.includes(cursor.getDay())) {
           const expected = Math.round(Number(state.schedule.turnos[shiftId].horasEstimadas || 4) * 60);
           const week = mondayOf(key);
@@ -277,7 +279,15 @@
         if (minutes > max) { errors.push(`${key}: turno acima de ${duration(max)}`); continue; }
         total += minutes; intervals[shiftId] = { start: toMinutes(entry.start), end: toMinutes(entry.end) };
       }
-      if (intervals.manha && intervals.tarde && intervals.tarde.start < intervals.manha.end) errors.push(`${key}: horários da manhã e tarde se sobrepõem`);
+      // Só validar sobreposição quando manhã e tarde foram marcadas como
+      // estagiadas e ambos os horários estão completos e válidos.
+      const morningWasWorked = dayEntries?.manha?.status === 'worked';
+      const afternoonWasWorked = dayEntries?.tarde?.status === 'worked';
+      if (
+        morningWasWorked && afternoonWasWorked &&
+        intervals.manha !== undefined && intervals.tarde !== undefined &&
+        intervals.tarde.start < intervals.manha.end
+      ) errors.push(`${key}: horários da manhã e tarde se sobrepõem`);
       if (total > dayMax) errors.push(`${key}: limite diário excedido`);
       actualByDate[key] = total;
       const week = mondayOf(key); actualByWeek[week] = (actualByWeek[week] || 0) + total;

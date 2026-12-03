@@ -298,7 +298,16 @@
         intervals[shiftId] = { start: timeToMinutes(entry.start), end: timeToMinutes(entry.end), duration: rawDuration };
       }
 
-      if (intervals.manha && intervals.tarde && intervals.tarde.start < intervals.manha.end) {
+      // Só existe conflito entre turnos quando os DOIS foram efetivamente
+      // registrados como estagiados e possuem horários válidos. Um turno
+      // isolado (inclusive manhã de sábado) nunca deve exigir o outro.
+      const morningWasWorked = dayEntries?.manha?.status === 'worked';
+      const afternoonWasWorked = dayEntries?.tarde?.status === 'worked';
+      if (
+        morningWasWorked && afternoonWasWorked &&
+        intervals.manha !== undefined && intervals.tarde !== undefined &&
+        intervals.tarde.start < intervals.manha.end
+      ) {
         addError(date, 'a saída da manhã precisa ser anterior ou igual à entrada da tarde.');
       }
       if (dayActual > dayMaximum) {
@@ -381,6 +390,9 @@
         if (entry.status === 'worked') {
           const minutes = getDurationForEntry(entry, shiftId);
           if (minutes !== null) accumulated += minutes;
+        // Dias anteriores a hoje não recebem horas presumidas: somente
+        // turnos efetivamente registrados nesses dias entram no cálculo.
+        // Hoje e os dias seguintes podem receber a estimativa configurada.
         } else if (entry.status === 'pending' && cursor >= today && forecastWeekdays.includes(weekday)) {
           const expected = Math.round(Number(state.schedule.turnos[shiftId].horasEstimadas || 4) * 60);
           const weekKey = mondayOf(dateKey);
